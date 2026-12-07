@@ -45,6 +45,12 @@ input.addEventListener('keydown', (event) => {
     api.hideQuick();
     return;
   }
+  // An empty box also treats Space as Enter: toggle the main window.
+  if ((event.key === ' ' || event.code === 'Space') && input.value.trim() === '' && !event.isComposing) {
+    event.preventDefault();
+    void api.toggleMain().then(() => api.hideQuick());
+    return;
+  }
   if (event.key !== 'Enter' || event.isComposing) return;
   event.preventDefault();
   // An empty box turns Enter into "show/hide the main window".
